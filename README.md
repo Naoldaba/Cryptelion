@@ -1,34 +1,57 @@
 # Cryptelion
 
-- Cryptelion is a crypto-currencies update tracking site
+A full-stack crypto tracking platform: browse the market, open coin details with
+charts, and — once signed in — keep a persistent watchlist, track a portfolio with
+live profit/loss, and set price alerts.
 
-## TECH STACK
-- Next.js 
-- TypeScript 
-- redux-toolkit 
-- Tailwind.
- 
-with the home page and coin detail page. 
+## Monorepo layout
 
- ## Notable Features
-- Top 10 coins section
-- Pagination with 4 pages, 20 coins on each page
-- Filtering out on category between all coins, metaverse, and gaming category coins.
-- Search filter to search for coins
-- Sorting from low to high and high to low based on current price 
-- Added a favourites section for the user to bookmark coins and they get added in a list with state management using redux, added both star marking the coins as well as even removing it.
-- Currency switching between usd and inr
-- Coin detail page with additional details about the coin, such as chart, market-cap, volume and other stats
-- Reccomended coins section at the coin detail page 
-- Tailwind for styling
-- Responsive
+```
+Cryptelion/
+├── frontend/   Next.js + TypeScript app (feature-first structure)
+├── backend/    Express + TypeScript + Prisma API (PostgreSQL)
+├── docs/       implementation plan + API reference
+└── docker-compose.yml   local Postgres (host port 5441)
+```
 
-## Getting Started
+## Tech stack
 
-First, run the development server:
+- **Frontend:** Next.js 13, TypeScript, Redux Toolkit, Chakra UI, Tailwind + daisyUI, Chart.js
+- **Backend:** Node, Express, TypeScript, Prisma, PostgreSQL, JWT auth, zod
+- **Data:** CoinGecko, proxied and cached through the backend
+
+## Features
+
+- Market list with search, category filter, pagination, sorting and currency switch
+- Trending coins, global market stats bar, coin detail page with price chart
+- Accounts (register / login, JWT)
+- Persistent **watchlist** (server-backed when signed in; local for guests)
+- **Portfolio** tracking with live valuation and P/L
+- **Price alerts** evaluated server-side every minute
+
+## Getting started
 
 ```bash
+# 1. install everything (npm workspaces)
+npm install
+
+# 2. start Postgres
+docker compose up -d db          # or: npm run db:up
+
+# 3. backend env + database
+cd backend && cp .env.example .env && npm run prisma:migrate && cd ..
+
+# 4. frontend env
+#    frontend/.env.local already points NEXT_PUBLIC_API_URL at http://localhost:4000/api
+
+# 5. run both apps together
 npm run dev
 ```
 
-- [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Frontend: http://localhost:3000
+- Backend:  http://localhost:4000 (health at `/health`)
+
+Run apps individually with `npm run dev:frontend` / `npm run dev:backend`.
+
+## Documentation
+- [docs/api.md](docs/api.md) — API endpoint reference

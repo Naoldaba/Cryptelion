@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: cryptelion-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cryptelion
+      POSTGRES_PASSWORD: cryptelion
+      POSTGRES_DB: cryptelion
+    ports:
+      # Host 5441 → container 5432, to avoid clashing with a local Postgres on 5432.
+      - "5441:5432"
+    volumes:
+      - cryptelion_pgdata:/var/lib/postgresql/data
+
+volumes:
+  cryptelion_pgdata:
